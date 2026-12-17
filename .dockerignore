@@ -1,0 +1,23 @@
+# Python virtualenvs & caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.db
+
+# Node dependencies & build artifacts
+node_modules/
+dist/
+
+# Secrets & local env
+.env
+*.env.local
+backend/.env
+frontend/.env
+
+# VCS & IDE
+.git/
+.vscode/
+.idea/

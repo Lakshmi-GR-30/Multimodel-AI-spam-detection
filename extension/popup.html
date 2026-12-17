@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ScamGuard AI</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div class="brand">
+          <div class="logo">SG</div>
+          <div>
+            <h1>ScamGuard AI</h1>
+            <p class="subtitle">Real-time Page &amp; Message Scanner</p>
+          </div>
+        </div>
+        <span id="api-pill" class="api-pill">Local API</span>
+      </header>
+
+      <section class="input-section">
+        <div class="mode-row">
+          <button id="mode-url" class="mode-btn active" type="button">Active Tab URL</button>
+          <button id="mode-text" class="mode-btn" type="button">Suspicious Text</button>
+        </div>
+
+        <div id="url-group">
+          <input
+            id="url-input"
+            type="text"
+            placeholder="https://example.com"
+            spellcheck="false"
+          />
+        </div>
+
+        <div id="text-group" class="hidden">
+          <textarea
+            id="text-input"
+            rows="3"
+            placeholder="Paste suspicious SMS, WhatsApp text, or DM..."
+          ></textarea>
+        </div>
+
+        <button id="scan-btn" class="scan-btn" type="button">Scan with ScamGuard AI</button>
+      </section>
+
+      <div id="status-msg" class="status-msg hidden"></div>
+
+      <section id="result-card" class="result-card hidden">
+        <div class="score-row">
+          <div class="score-box">
+            <span id="score-val" class="score-val">0</span>
+            <span class="score-max">/100</span>
+          </div>
+          <div class="verdict-meta">
+            <span id="tier-badge" class="tier-badge">Low Risk</span>
+            <p id="category-label" class="category-label"></p>
+          </div>
+        </div>
+
+        <div class="flags-section">
+          <h2>Top Red Flags</h2>
+          <ul id="flags-list" class="flags-list"></ul>
+        </div>
+      </section>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>
