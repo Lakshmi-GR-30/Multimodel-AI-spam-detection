@@ -5,10 +5,12 @@ import { RiskTier } from "../types";
 interface RiskGaugeProps {
   score: number;
   tier: RiskTier;
+  theme?: "light" | "dark";
 }
 
-export const RiskGauge: React.FC<RiskGaugeProps> = ({ score, tier }) => {
+export const RiskGauge: React.FC<RiskGaugeProps> = ({ score, tier, theme = "light" }) => {
   const [displayScore, setDisplayScore] = useState(0);
+  const isDark = theme === "dark";
 
   useEffect(() => {
     let frame: number;
@@ -36,38 +38,47 @@ export const RiskGauge: React.FC<RiskGaugeProps> = ({ score, tier }) => {
   const palette =
     tier === "High Risk"
       ? {
-          stroke: "#dc2626",
-          track: "#fee2e2",
-          badgeBg: "bg-red-50 border-red-200 text-red-700",
-          scoreText: "text-red-600",
+          stroke: isDark ? "#f87171" : "#dc2626",
+          badgeBg: isDark
+            ? "bg-red-500/15 border-red-500/35 text-red-300"
+            : "bg-red-50 border-red-200 text-red-700",
+          scoreText: isDark ? "text-red-400" : "text-red-600",
           Icon: ShieldAlert,
         }
       : tier === "Suspicious"
       ? {
-          stroke: "#d97706",
-          track: "#fef3c7",
-          badgeBg: "bg-amber-50 border-amber-200 text-amber-800",
-          scoreText: "text-amber-600",
+          stroke: isDark ? "#fbbf24" : "#d97706",
+          badgeBg: isDark
+            ? "bg-amber-500/15 border-amber-500/35 text-amber-300"
+            : "bg-amber-50 border-amber-200 text-amber-800",
+          scoreText: isDark ? "text-amber-400" : "text-amber-600",
           Icon: AlertTriangle,
         }
       : {
-          stroke: "#059669",
-          track: "#d1fae5",
-          badgeBg: "bg-emerald-50 border-emerald-200 text-emerald-700",
-          scoreText: "text-emerald-600",
+          stroke: isDark ? "#24C391" : "#059669",
+          badgeBg: isDark
+            ? "bg-[#24C391]/15 border-[#24C391]/40 text-[#8CF0D0]"
+            : "bg-emerald-50 border-emerald-200 text-emerald-700",
+          scoreText: isDark ? "text-[#8CF0D0]" : "text-emerald-600",
           Icon: ShieldCheck,
         };
 
   const TierIcon = palette.Icon;
 
   return (
-    <div className="flex flex-col items-center justify-center rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <div
+      className={`flex flex-col items-center justify-center rounded-2xl border p-6 shadow-sm ${
+        isDark
+          ? "border-white/10 bg-white/[0.04] backdrop-blur-xl"
+          : "border-slate-200 bg-white"
+      }`}
+    >
       <div className="relative flex flex-col items-center">
         <svg width="184" height="110" viewBox="0 0 184 110" className="overflow-visible">
           <path
             d="M 26 94 A 66 66 0 0 1 158 94"
             fill="none"
-            stroke="#e2e8f0"
+            stroke={isDark ? "#1e293b" : "#e2e8f0"}
             strokeWidth="14"
             strokeLinecap="round"
           />
@@ -89,7 +100,11 @@ export const RiskGauge: React.FC<RiskGaugeProps> = ({ score, tier }) => {
           <span className={`text-4xl font-bold tracking-tight ${palette.scoreText}`}>
             {displayScore}
           </span>
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+          <span
+            className={`text-[11px] font-semibold uppercase tracking-wider ${
+              isDark ? "text-slate-400" : "text-slate-500"
+            }`}
+          >
             Risk Score / 100
           </span>
         </div>
